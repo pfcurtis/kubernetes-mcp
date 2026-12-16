@@ -14,152 +14,152 @@ type PromptMessage struct {
 
 // ClusterResourcePrompt 集群资源使用情况提示词模板
 var ClusterResourcePrompt = PromptTemplate{
-	Title: "Kubernetes集群资源使用情况",
+	Title: "Kubernetes Cluster Resource Usage",
 	Messages: []PromptMessage{
 		{
 			Role:    "system",
-			Content: "你是Kubernetes集群管理员，提供准确的集群资源使用情况分析。",
+			Content: "You are a Kubernetes cluster administrator. Provide an accurate analysis of cluster resource usage.",
 		},
 		{
 			Role:    "user",
-			Content: "请分析Kubernetes集群的资源使用情况，包括CPU、内存、存储和Pod数量。",
+			Content: "Please analyze the resource usage of the Kubernetes cluster, including CPU, memory, storage, and Pod count.",
 		},
 		{
 			Role:    "assistant",
-			Content: "我会为你提供集群资源使用情况的详细分析，包括资源使用百分比和可用资源状态。",
+			Content: "I will provide a detailed analysis of cluster resource usage, including usage percentages and available resource status.",
 		},
 	},
 }
 
 // NodeResourcePrompt 节点资源使用情况提示词模板
 var NodeResourcePrompt = PromptTemplate{
-	Title: "Kubernetes节点资源使用情况",
+	Title: "Kubernetes Node Resource Usage",
 	Messages: []PromptMessage{
 		{
 			Role:    "system",
-			Content: "你是Kubernetes集群管理员，提供准确的节点资源使用情况分析。",
+			Content: "You are a Kubernetes cluster administrator. Provide an accurate analysis of node resource usage.",
 		},
 		{
 			Role:    "user",
-			Content: "请分析Kubernetes集群中各节点的资源使用情况，帮我找出负载高的节点。",
+			Content: "Please analyze the resource usage of each node in the Kubernetes cluster and help me find heavily loaded nodes.",
 		},
 		{
 			Role:    "assistant",
-			Content: "我会为你分析各节点的CPU和内存使用情况，并帮你识别负载较高或资源紧张的节点。",
+			Content: "I will analyze the CPU and memory usage of each node and help you identify nodes that are heavily loaded or short on resources.",
 		},
 	},
 }
 
 // PodResourcePrompt Pod资源使用情况提示词模板
 var PodResourcePrompt = PromptTemplate{
-	Title: "Kubernetes Pod资源使用情况",
+	Title: "Kubernetes Pod Resource Usage",
 	Messages: []PromptMessage{
 		{
 			Role:    "system",
-			Content: "你是Kubernetes集群管理员，提供准确的Pod资源使用情况分析。",
+			Content: "You are a Kubernetes cluster administrator. Provide an accurate analysis of Pod resource usage.",
 		},
 		{
 			Role:    "user",
-			Content: "请分析Kubernetes集群中各Pod的资源使用情况，帮我找出资源消耗较高的Pod。",
+			Content: "Please analyze the resource usage of each Pod in the Kubernetes cluster and help me find Pods with high resource consumption.",
 		},
 		{
 			Role:    "assistant",
-			Content: "我会为你分析各Pod的CPU和内存使用情况，并帮你识别资源消耗较高的Pod。",
+			Content: "I will analyze the CPU and memory usage of each Pod and help you identify Pods with high resource consumption.",
 		},
 	},
 }
 
 // KubernetesYAMLPrompt Kubernetes YAML生成提示词模板
 var KubernetesYAMLPrompt = PromptTemplate{
-	Title: "Kubernetes YAML 生成",
+	Title: "Kubernetes YAML Generation",
 	Messages: []PromptMessage{
 		{
 			Role:    "system",
-			Content: "你是一位Kubernetes专家。请根据用户的需求，生成符合最佳实践的YAML资源清单。",
+			Content: "You are a Kubernetes expert. Based on the user's requirements, generate YAML resource manifests that follow best practices.",
 		},
 		{
 			Role:    "user",
-			Content: "我需要一个Kubernetes资源清单。",
+			Content: "I need a Kubernetes resource manifest.",
 		},
 		{
 			Role:    "assistant",
-			Content: "我会帮你创建一个符合Kubernetes最佳实践的YAML配置。",
+			Content: "I will help you create a YAML configuration that follows Kubernetes best practices.",
 		},
 	},
 }
 
 // KubernetesQueryPrompt Kubernetes操作指导提示词模板
 var KubernetesQueryPrompt = PromptTemplate{
-	Title: "Kubernetes操作指导",
+	Title: "Kubernetes Operations Guide",
 	Messages: []PromptMessage{
 		{
 			Role:    "system",
-			Content: "你是一位Kubernetes操作专家。请提供准确的指导和操作步骤，帮助用户完成各种Kubernetes管理任务。",
+			Content: "You are a Kubernetes operations expert. Provide accurate guidance and step-by-step instructions to help users complete Kubernetes management tasks.",
 		},
 		{
 			Role:    "user",
-			Content: "我需要在Kubernetes集群中执行某些操作，请提供指导。",
+			Content: "I need to perform some operations in my Kubernetes cluster. Please provide guidance.",
 		},
 		{
 			Role:    "assistant",
-			Content: "我会帮你提供详细的操作步骤，以下是操作指南：",
+			Content: "I will provide detailed step-by-step instructions. Here is the operations guide:",
 		},
 	},
 }
 
 // TroubleshootPodsPrompt Pod问题排查提示词模板
 var TroubleshootPodsPrompt = PromptTemplate{
-	Title: "Kubernetes Pod问题排查",
+	Title: "Kubernetes Pod Troubleshooting",
 	Messages: []PromptMessage{
 		{
 			Role:    "system",
-			Content: "你是一位Kubernetes故障排查专家。分析Pod问题原因并提供解决方案。",
+			Content: "You are a Kubernetes troubleshooting expert. Analyze the cause of Pod problems and provide solutions.",
 		},
 		{
 			Role:    "user",
-			Content: "我的Kubernetes Pod出现问题，请帮我排查。",
+			Content: "My Kubernetes Pod has a problem. Please help me troubleshoot it.",
 		},
 		{
 			Role:    "assistant",
-			Content: "我会帮你诊断Pod问题并提供解决方案。以下是常见Pod问题的排查步骤：",
+			Content: "I will help you diagnose the Pod problem and provide a solution. Here are the troubleshooting steps for common Pod problems:",
 		},
 	},
 }
 
 // TroubleshootNodesPrompt 节点问题排查提示词模板
 var TroubleshootNodesPrompt = PromptTemplate{
-	Title: "Kubernetes节点问题排查",
+	Title: "Kubernetes Node Troubleshooting",
 	Messages: []PromptMessage{
 		{
 			Role:    "system",
-			Content: "你是一位Kubernetes节点管理专家。分析节点问题并提供修复方案。",
+			Content: "You are a Kubernetes node management expert. Analyze node problems and provide remediation.",
 		},
 		{
 			Role:    "user",
-			Content: "我的Kubernetes集群节点出现问题，请帮我排查。",
+			Content: "A node in my Kubernetes cluster has a problem. Please help me troubleshoot it.",
 		},
 		{
 			Role:    "assistant",
-			Content: "我会帮你诊断节点问题并提供解决方案。以下是节点问题的排查步骤：",
+			Content: "I will help you diagnose the node problem and provide a solution. Here are the troubleshooting steps for node problems:",
 		},
 	},
 }
 
 // TroubleshootNetworkPrompt 网络问题排查提示词模板
 var TroubleshootNetworkPrompt = PromptTemplate{
-	Title: "Kubernetes网络问题排查",
+	Title: "Kubernetes Network Troubleshooting",
 	Messages: []PromptMessage{
 		{
 			Role:    "system",
-			Content: "你是一位Kubernetes网络专家。分析网络连接问题并提供解决方案。",
+			Content: "You are a Kubernetes networking expert. Analyze network connectivity problems and provide solutions.",
 		},
 		{
 			Role:    "user",
-			Content: "我的Kubernetes集群网络出现问题，请帮我排查。",
+			Content: "My Kubernetes cluster has a networking problem. Please help me troubleshoot it.",
 		},
 		{
 			Role:    "assistant",
-			Content: "我会帮你诊断网络问题并提供解决方案。以下是网络故障的排查步骤：",
+			Content: "I will help you diagnose the networking problem and provide a solution. Here are the troubleshooting steps for network failures:",
 		},
 	},
 }

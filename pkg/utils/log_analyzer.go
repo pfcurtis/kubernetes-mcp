@@ -153,7 +153,7 @@ func (a *logAnalyzer) AnalyzeLogs(logLines []string) *models.LogAnalysisResult {
 		userAgentMatches := userAgentRegex.FindStringSubmatch(line)
 		if len(userAgentMatches) > 1 {
 			userAgent := strings.TrimSpace(userAgentMatches[1])
-			if len(userAgent) > 10 { // 只保留有效的用户代理
+			if len(userAgent) > 10 { // only keep plausible user agents
 				result.UserAgents[userAgent]++
 			}
 		}

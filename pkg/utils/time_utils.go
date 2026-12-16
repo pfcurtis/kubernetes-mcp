@@ -14,17 +14,17 @@ func FormatTimeAgo(t time.Time) string {
 
 	if duration < time.Minute {
 		seconds := int(duration.Seconds())
-		return fmt.Sprintf("%d秒前", seconds)
+		return fmt.Sprintf("%ds ago", seconds)
 	} else if duration < time.Hour {
 		minutes := int(duration.Minutes())
-		return fmt.Sprintf("%d分钟前", minutes)
+		return fmt.Sprintf("%dm ago", minutes)
 	} else if duration < 24*time.Hour {
 		hours := int(duration.Hours())
-		return fmt.Sprintf("%d小时前", hours)
+		return fmt.Sprintf("%dh ago", hours)
 	}
 
 	days := int(duration.Hours() / 24)
-	return fmt.Sprintf("%d天前", days)
+	return fmt.Sprintf("%dd ago", days)
 }
 
 // FormatTimeAgoEN 将时间格式化为人类可读的"多久以前"形式，使用英文
@@ -45,23 +45,23 @@ func FormatNumber(num int64) string {
 // FormatDuration 将持续时间格式化为人类可读形式
 func FormatDuration(d time.Duration) string {
 	if d < time.Minute {
-		return fmt.Sprintf("%d秒", int(d.Seconds()))
+		return fmt.Sprintf("%ds", int(d.Seconds()))
 	} else if d < time.Hour {
-		return fmt.Sprintf("%d分钟", int(d.Minutes()))
+		return fmt.Sprintf("%dm", int(d.Minutes()))
 	} else if d < 24*time.Hour {
 		hours := int(d.Hours())
 		minutes := int(d.Minutes()) % 60
 		if minutes == 0 {
-			return fmt.Sprintf("%d小时", hours)
+			return fmt.Sprintf("%dh", hours)
 		}
-		return fmt.Sprintf("%d小时%d分钟", hours, minutes)
+		return fmt.Sprintf("%dh%dm", hours, minutes)
 	} else {
 		days := int(d.Hours()) / 24
 		hours := int(d.Hours()) % 24
 		if hours == 0 {
-			return fmt.Sprintf("%d天", days)
+			return fmt.Sprintf("%dd", days)
 		}
-		return fmt.Sprintf("%d天%d小时", days, hours)
+		return fmt.Sprintf("%dd%dh", days, hours)
 	}
 }
 

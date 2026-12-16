@@ -104,42 +104,42 @@ func (h *UtilityHandler) ExplainResource(
 
 		// 提供一些常见字段的说明
 		if field == "" || field == "metadata" {
-			result.WriteString("  metadata - 标准的Kubernetes对象元数据\n")
+			result.WriteString("  metadata - Standard Kubernetes object metadata\n")
 			if recursive {
-				result.WriteString("    name        - 对象的名称，在命名空间内必须唯一\n")
-				result.WriteString("    namespace   - 对象所属的命名空间\n")
-				result.WriteString("    labels      - 键值对标签，用于组织和分类对象\n")
-				result.WriteString("    annotations - 键值对注释，用于存储非识别性元数据\n")
+				result.WriteString("    name        - Name of the object; must be unique within the namespace\n")
+				result.WriteString("    namespace   - Namespace the object belongs to\n")
+				result.WriteString("    labels      - Key/value labels used to organize and categorize objects\n")
+				result.WriteString("    annotations - Key/value annotations for storing non-identifying metadata\n")
 			}
 		}
 
 		if field == "" || field == "spec" {
-			result.WriteString("  spec - 期望状态的规格说明\n")
+			result.WriteString("  spec - Specification of the desired state\n")
 			// 根据不同资源类型提供更具体的spec字段说明
 			if strings.EqualFold(kind, "Pod") {
 				if recursive {
-					result.WriteString("    containers  - Pod中的容器列表\n")
-					result.WriteString("    volumes     - Pod可以挂载的卷定义\n")
-					result.WriteString("    nodeSelector - 限制Pod调度到匹配标签的节点上\n")
+					result.WriteString("    containers  - List of containers in the Pod\n")
+					result.WriteString("    volumes     - Volumes that can be mounted by the Pod\n")
+					result.WriteString("    nodeSelector - Restricts Pod scheduling to nodes with matching labels\n")
 				}
 			} else if strings.EqualFold(kind, "Deployment") {
 				if recursive {
-					result.WriteString("    replicas    - 期望运行的Pod副本数\n")
-					result.WriteString("    selector    - 标签选择器，用于标识Pod\n")
-					result.WriteString("    template    - Pod模板，定义要创建的Pod\n")
-					result.WriteString("    strategy    - 部署策略，控制Pod更新方式\n")
+					result.WriteString("    replicas    - Desired number of Pod replicas\n")
+					result.WriteString("    selector    - Label selector that identifies the Pods\n")
+					result.WriteString("    template    - Pod template defining the Pods to create\n")
+					result.WriteString("    strategy    - Deployment strategy controlling how Pods are updated\n")
 				}
 			} else if strings.EqualFold(kind, "Service") {
 				if recursive {
-					result.WriteString("    selector    - 标签选择器，选择服务后端Pod\n")
-					result.WriteString("    ports       - 服务暴露的端口列表\n")
-					result.WriteString("    type        - 服务类型 (ClusterIP, NodePort, LoadBalancer, ExternalName)\n")
+					result.WriteString("    selector    - Label selector choosing the Service's backend Pods\n")
+					result.WriteString("    ports       - List of ports exposed by the Service\n")
+					result.WriteString("    type        - Service type (ClusterIP, NodePort, LoadBalancer, ExternalName)\n")
 				}
 			}
 		}
 
 		if field == "" || field == "status" {
-			result.WriteString("  status - 当前状态信息\n")
+			result.WriteString("  status - Current status information\n")
 		}
 	}
 
@@ -564,7 +564,7 @@ func (h *UtilityHandler) DiffManifest(
 	if namespaced {
 		ns := namespace
 		if ns == "" {
-			ns = "default" // 使用默认命名空间
+			ns = "default" // use the default namespace
 		}
 		dynamicResource = h.Client.GetDynamicClient().Resource(schema.GroupVersionResource{
 			Group:    group,

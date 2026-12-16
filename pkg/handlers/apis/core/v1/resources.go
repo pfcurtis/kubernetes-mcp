@@ -239,10 +239,10 @@ func (h *ResourceHandlerImpl) GetPodLogs(
 		} else if tli, ok := tailLinesVal.(int); ok {
 			tailLines = tli
 		} else {
-			tailLines = 0 // 如果无法转换，视为不限制
+			tailLines = 0 // if it cannot be parsed, treat as unlimited
 		}
 	} else {
-		tailLines = 0 // 不限制
+		tailLines = 0 // unlimited
 	}
 
 	if tailLines > 0 {
@@ -290,10 +290,10 @@ func (h *ResourceHandlerImpl) GetPodLogs(
 		} else if tli, ok := tailLinesVal.(int); ok {
 			tailLines = tli
 		} else {
-			tailLines = 0 // 如果无法转换，视为不限制
+			tailLines = 0 // if it cannot be parsed, treat as unlimited
 		}
 	} else {
-		tailLines = 0 // 不限制
+		tailLines = 0 // unlimited
 	}
 
 	if tailLines <= 0 && actualLineCount > defaultDisplayTailLines {
@@ -330,7 +330,7 @@ func (h *ResourceHandlerImpl) GetPodLogs(
 	// 序列化为JSON
 	jsonData, err := json.MarshalIndent(logResponse, "", "  ")
 	if err != nil {
-		return utils.NewErrorToolResult(fmt.Sprintf("JSON序列化失败: %v", err)), nil
+		return utils.NewErrorToolResult(fmt.Sprintf("JSON serialization failed: %v", err)), nil
 	}
 
 	reqLogger.Info("Pod logs retrieved successfully",
@@ -381,10 +381,10 @@ func (h *ResourceHandlerImpl) AnalyzePodLogs(
 		} else if tli, ok := tailLinesVal.(int); ok {
 			tailLines = tli
 		} else {
-			tailLines = 1000 // 如果无法转换，使用默认值1000
+			tailLines = 1000 // if it cannot be parsed, use the default of 1000
 		}
 	} else {
-		tailLines = 1000 // 默认分析1000行
+		tailLines = 1000 // analyze 1000 lines by default
 	}
 
 	previous, _ := arguments["previous"].(bool)
@@ -407,7 +407,7 @@ func (h *ResourceHandlerImpl) AnalyzePodLogs(
 	podLogOptions := &corev1.PodLogOptions{
 		Container:  container,
 		Previous:   previous,
-		Timestamps: true, // 分析需要时间戳
+		Timestamps: true, // analysis needs timestamps
 	}
 	if tailLines > 0 {
 		tailLinesInt64 := int64(tailLines)
@@ -463,7 +463,7 @@ func (h *ResourceHandlerImpl) AnalyzePodLogs(
 	// 序列化为JSON
 	jsonData, err := json.MarshalIndent(analysisResponse, "", "  ")
 	if err != nil {
-		return utils.NewErrorToolResult(fmt.Sprintf("JSON序列化失败: %v", err)), nil
+		return utils.NewErrorToolResult(fmt.Sprintf("JSON serialization failed: %v", err)), nil
 	}
 
 	reqLogger.Info("Pod logs analysis completed", logger.Int("linesAnalyzed", actualLineCount))

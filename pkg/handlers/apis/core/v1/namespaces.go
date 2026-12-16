@@ -116,7 +116,7 @@ func (h *NamespaceHandlerImpl) ListNamespaces(
 	// 序列化为JSON
 	jsonData, err := json.MarshalIndent(response, "", "  ")
 	if err != nil {
-		return utils.NewErrorToolResult(fmt.Sprintf("JSON序列化失败: %v", err)), nil
+		return utils.NewErrorToolResult(fmt.Sprintf("JSON serialization failed: %v", err)), nil
 	}
 
 	h.Log.Info("Namespaces listed successfully", logger.Int("count", len(namespaces.Items)))

@@ -22,20 +22,20 @@ func DefaultLogPattern() models.LogPattern {
 // DefaultTimeCategories 返回默认的响应时间分类
 func DefaultTimeCategories() []models.TimeCategory {
 	return []models.TimeCategory{
-		{Name: "快速 (<100ms)", Threshold: 100},
-		{Name: "正常 (100-500ms)", Threshold: 500},
-		{Name: "较慢 (500-1000ms)", Threshold: 1000},
-		{Name: "慢 (>1000ms)", Threshold: -1}, // -1表示无上限
+		{Name: "Fast (<100ms)", Threshold: 100},
+		{Name: "Normal (100-500ms)", Threshold: 500},
+		{Name: "Slow (500-1000ms)", Threshold: 1000},
+		{Name: "Very slow (>1000ms)", Threshold: -1}, // -1 means no upper bound
 	}
 }
 
 // DefaultStatusCodeGroups 返回默认的HTTP状态码分组
 func DefaultStatusCodeGroups() []models.StatusCodeGroup {
 	return []models.StatusCodeGroup{
-		{Name: "2xx (成功)", Start: 200, End: 299},
-		{Name: "3xx (重定向)", Start: 300, End: 399},
-		{Name: "4xx (客户端错误)", Start: 400, End: 499},
-		{Name: "5xx (服务器错误)", Start: 500, End: 599},
-		{Name: "其他", Start: 0, End: 999}, // 捕获所有其他状态码
+		{Name: "2xx (Success)", Start: 200, End: 299},
+		{Name: "3xx (Redirect)", Start: 300, End: 399},
+		{Name: "4xx (Client error)", Start: 400, End: 499},
+		{Name: "5xx (Server error)", Start: 500, End: 599},
+		{Name: "Other", Start: 0, End: 999}, // catch all other status codes
 	}
 }

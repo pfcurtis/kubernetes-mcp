@@ -99,18 +99,18 @@ func NewLogAnalysisResponseFromResult(
 	}
 
 	// 创建分析结果
-	summary := fmt.Sprintf("分析了%d行日志，发现%d个错误，%d个警告",
+	summary := fmt.Sprintf("Analyzed %d log lines: found %d errors and %d warnings",
 		lineCount, result.ErrorCount, result.WarningCount)
 
 	// 提取关键洞察
 	insights := []string{
-		fmt.Sprintf("日志时间跨度：%s", result.TimeRange[1].Sub(result.TimeRange[0]).String()),
+		fmt.Sprintf("Log time span: %s", result.TimeRange[1].Sub(result.TimeRange[0]).String()),
 	}
 
 	// 根据错误数生成建议
 	recommendations := []string{}
 	if result.ErrorCount > 0 {
-		recommendations = append(recommendations, "查看并解决出现频率最高的错误")
+		recommendations = append(recommendations, "Review and resolve the most frequent errors")
 	}
 
 	analysis := LogAnalysis{

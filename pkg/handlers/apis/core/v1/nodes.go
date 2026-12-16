@@ -181,7 +181,7 @@ func (h *NodeHandlerImpl) ListNodes(
 	// 序列化为JSON
 	jsonData, err := json.MarshalIndent(response, "", "  ")
 	if err != nil {
-		return utils.NewErrorToolResult(fmt.Sprintf("JSON序列化失败: %v", err)), nil
+		return utils.NewErrorToolResult(fmt.Sprintf("JSON serialization failed: %v", err)), nil
 	}
 
 	h.Log.Info("Nodes listed successfully", logger.Int("count", len(nodes.Items)))

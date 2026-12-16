@@ -8,20 +8,20 @@ import (
 type LogAnalysisResult struct {
 	ErrorCount         int
 	WarningCount       int
-	InfoCount          int // 信息日志计数
+	InfoCount          int // info log count
 	TimeRange          [2]time.Time
 	TopErrors          map[string]int
 	TopPatterns        map[string]int
 	ErrorDistribution  map[string]int
 	TimeBased          map[string]int
-	LogLevels          map[string]int   // 不同日志级别统计
-	ResponseTimes      []int            // 响应时间记录（毫秒）
-	ResponseTimeStats  map[string]int   // 响应时间统计
-	StatusCodes        map[int]int      // HTTP状态码统计
-	UserAgents         map[string]int   // 用户代理统计
-	ResourceUsage      map[string][]int // 资源使用统计 (CPU/内存)
+	LogLevels          map[string]int   // counts per log level
+	ResponseTimes      []int            // recorded response times (ms)
+	ResponseTimeStats  map[string]int   // response time distribution
+	StatusCodes        map[int]int      // HTTP status code counts
+	UserAgents         map[string]int   // user agent counts
+	ResourceUsage      map[string][]int // resource usage samples (CPU/memory)
 	ProcessingDuration time.Duration
-	AnalysisPrompt     string // 用户提供的分析提示
+	AnalysisPrompt     string // user-supplied analysis prompt
 }
 
 // NewLogAnalysisResult 创建新的日志分析结果实例

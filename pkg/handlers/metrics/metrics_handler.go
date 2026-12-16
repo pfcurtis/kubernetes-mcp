@@ -613,35 +613,35 @@ func (h *MetricsHandler) GetTopConsumers(
 
 // ClusterResourceUsagePrompt 处理集群资源使用情况提示词
 func (h *MetricsHandler) ClusterResourceUsagePrompt(ctx context.Context, request mcp.GetPromptRequest) (*mcp.GetPromptResult, error) {
-	h.Log.Info("处理集群资源使用情况提示词")
+	h.Log.Info("Handling cluster resource usage prompt")
 
 	// 序列化模板为JSON格式
 	template := models.ClusterResourcePrompt
 	jsonData, err := json.MarshalIndent(template, "", "  ")
 	if err != nil {
-		return nil, fmt.Errorf("JSON序列化失败: %v", err)
+		return nil, fmt.Errorf("JSON serialization failed: %v", err)
 	}
 
 	// 创建promptText并加入JSON内容
 	var promptText strings.Builder
-	promptText.WriteString("=== Kubernetes集群资源使用情况提示词 ===\n\n")
+	promptText.WriteString("=== Kubernetes Cluster Resource Usage Prompt ===\n\n")
 	promptText.WriteString(string(jsonData))
 
 	// 创建标准的GetPromptResult
 	return mcp.NewGetPromptResult(
-		"Kubernetes集群资源使用情况",
+		"Kubernetes Cluster Resource Usage",
 		[]mcp.PromptMessage{
 			mcp.NewPromptMessage(
 				"system",
-				mcp.NewTextContent("你是Kubernetes集群管理员，提供准确的集群资源使用情况分析。"),
+				mcp.NewTextContent("You are a Kubernetes cluster administrator. Provide an accurate analysis of cluster resource usage."),
 			),
 			mcp.NewPromptMessage(
 				"user",
-				mcp.NewTextContent("请分析Kubernetes集群的资源使用情况，包括CPU、内存、存储和Pod数量。"),
+				mcp.NewTextContent("Please analyze the resource usage of the Kubernetes cluster, including CPU, memory, storage, and Pod count."),
 			),
 			mcp.NewPromptMessage(
 				"assistant",
-				mcp.NewTextContent("我会为你提供集群资源使用情况的详细分析，包括资源使用百分比和可用资源状态。"),
+				mcp.NewTextContent("I will provide a detailed analysis of cluster resource usage, including usage percentages and available resource status."),
 			),
 		},
 	), nil
@@ -649,35 +649,35 @@ func (h *MetricsHandler) ClusterResourceUsagePrompt(ctx context.Context, request
 
 // NodeResourceUsagePrompt 处理节点资源使用情况提示词
 func (h *MetricsHandler) NodeResourceUsagePrompt(ctx context.Context, request mcp.GetPromptRequest) (*mcp.GetPromptResult, error) {
-	h.Log.Info("处理节点资源使用情况提示词")
+	h.Log.Info("Handling node resource usage prompt")
 
 	// 序列化模板为JSON格式
 	template := models.NodeResourcePrompt
 	jsonData, err := json.MarshalIndent(template, "", "  ")
 	if err != nil {
-		return nil, fmt.Errorf("JSON序列化失败: %v", err)
+		return nil, fmt.Errorf("JSON serialization failed: %v", err)
 	}
 
 	// 创建promptText并加入JSON内容
 	var promptText strings.Builder
-	promptText.WriteString("=== Kubernetes节点资源使用情况提示词 ===\n\n")
+	promptText.WriteString("=== Kubernetes Node Resource Usage Prompt ===\n\n")
 	promptText.WriteString(string(jsonData))
 
 	// 创建标准的GetPromptResult
 	return mcp.NewGetPromptResult(
-		"Kubernetes节点资源使用情况",
+		"Kubernetes Node Resource Usage",
 		[]mcp.PromptMessage{
 			mcp.NewPromptMessage(
 				"system",
-				mcp.NewTextContent("你是Kubernetes集群管理员，提供准确的节点资源使用情况分析。"),
+				mcp.NewTextContent("You are a Kubernetes cluster administrator. Provide an accurate analysis of node resource usage."),
 			),
 			mcp.NewPromptMessage(
 				"user",
-				mcp.NewTextContent("请分析Kubernetes集群中各节点的资源使用情况，帮我找出负载高的节点。"),
+				mcp.NewTextContent("Please analyze the resource usage of each node in the Kubernetes cluster and help me find heavily loaded nodes."),
 			),
 			mcp.NewPromptMessage(
 				"assistant",
-				mcp.NewTextContent("我会为你分析各节点的CPU和内存使用情况，并帮你识别负载较高或资源紧张的节点。"),
+				mcp.NewTextContent("I will analyze the CPU and memory usage of each node and help you identify nodes that are heavily loaded or short on resources."),
 			),
 		},
 	), nil
@@ -685,35 +685,35 @@ func (h *MetricsHandler) NodeResourceUsagePrompt(ctx context.Context, request mc
 
 // PodResourceUsagePrompt 处理Pod资源使用情况提示词
 func (h *MetricsHandler) PodResourceUsagePrompt(ctx context.Context, request mcp.GetPromptRequest) (*mcp.GetPromptResult, error) {
-	h.Log.Info("处理Pod资源使用情况提示词")
+	h.Log.Info("Handling Pod resource usage prompt")
 
 	// 序列化模板为JSON格式
 	template := models.PodResourcePrompt
 	jsonData, err := json.MarshalIndent(template, "", "  ")
 	if err != nil {
-		return nil, fmt.Errorf("JSON序列化失败: %v", err)
+		return nil, fmt.Errorf("JSON serialization failed: %v", err)
 	}
 
 	// 创建promptText并加入JSON内容
 	var promptText strings.Builder
-	promptText.WriteString("=== Kubernetes Pod资源使用情况提示词 ===\n\n")
+	promptText.WriteString("=== Kubernetes Pod Resource Usage Prompt ===\n\n")
 	promptText.WriteString(string(jsonData))
 
 	// 创建标准的GetPromptResult
 	return mcp.NewGetPromptResult(
-		"Kubernetes Pod资源使用情况",
+		"Kubernetes Pod Resource Usage",
 		[]mcp.PromptMessage{
 			mcp.NewPromptMessage(
 				"system",
-				mcp.NewTextContent("你是Kubernetes集群管理员，提供准确的Pod资源使用情况分析。"),
+				mcp.NewTextContent("You are a Kubernetes cluster administrator. Provide an accurate analysis of Pod resource usage."),
 			),
 			mcp.NewPromptMessage(
 				"user",
-				mcp.NewTextContent("请分析Kubernetes集群中各Pod的资源使用情况，帮我找出资源消耗较高的Pod。"),
+				mcp.NewTextContent("Please analyze the resource usage of each Pod in the Kubernetes cluster and help me find Pods with high resource consumption."),
 			),
 			mcp.NewPromptMessage(
 				"assistant",
-				mcp.NewTextContent("我会为你分析各Pod的CPU和内存使用情况，并帮你识别资源消耗较高的Pod。"),
+				mcp.NewTextContent("I will analyze the CPU and memory usage of each Pod and help you identify Pods with high resource consumption."),
 			),
 		},
 	), nil

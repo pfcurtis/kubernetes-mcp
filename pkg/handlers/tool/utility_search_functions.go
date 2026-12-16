@@ -241,7 +241,7 @@ func (h *UtilityHandler) SearchResources(
 		// 继续执行，只返回文本格式
 	} else {
 		// 添加JSON格式数据
-		result.WriteString("\nJSON格式数据:\n")
+		result.WriteString("\nJSON data:\n")
 		result.WriteString(string(resultsJSON))
 	}
 

@@ -69,12 +69,12 @@ func (h *PromptHandler) handleKubernetesYAMLPrompt(ctx context.Context, request 
 	// 序列化为JSON
 	jsonData, err := json.MarshalIndent(template, "", "  ")
 	if err != nil {
-		return nil, fmt.Errorf("JSON序列化失败: %w", err)
+		return nil, fmt.Errorf("JSON serialization failed: %w", err)
 	}
 
 	// 创建带有JSON的响应文本
 	var promptText strings.Builder
-	promptText.WriteString("=== Kubernetes YAML 生成提示词 ===\n\n")
+	promptText.WriteString("=== Kubernetes YAML Generation Prompt ===\n\n")
 	promptText.WriteString(string(jsonData))
 
 	return &mcp.CallToolResult{
@@ -95,12 +95,12 @@ func (h *PromptHandler) handleKubernetesQueryPrompt(ctx context.Context, request
 	// 序列化为JSON
 	jsonData, err := json.MarshalIndent(template, "", "  ")
 	if err != nil {
-		return nil, fmt.Errorf("JSON序列化失败: %w", err)
+		return nil, fmt.Errorf("JSON serialization failed: %w", err)
 	}
 
 	// 创建带有JSON的响应文本
 	var promptText strings.Builder
-	promptText.WriteString("=== Kubernetes操作指导提示词 ===\n\n")
+	promptText.WriteString("=== Kubernetes Operations Guide Prompt ===\n\n")
 	promptText.WriteString(string(jsonData))
 
 	return &mcp.CallToolResult{
@@ -121,12 +121,12 @@ func (h *PromptHandler) handleTroubleshootPodsPrompt(ctx context.Context, reques
 	// 序列化为JSON
 	jsonData, err := json.MarshalIndent(template, "", "  ")
 	if err != nil {
-		return nil, fmt.Errorf("JSON序列化失败: %w", err)
+		return nil, fmt.Errorf("JSON serialization failed: %w", err)
 	}
 
 	// 创建带有JSON的响应文本
 	var promptText strings.Builder
-	promptText.WriteString("=== Kubernetes Pod问题排查提示词 ===\n\n")
+	promptText.WriteString("=== Kubernetes Pod Troubleshooting Prompt ===\n\n")
 	promptText.WriteString(string(jsonData))
 
 	return &mcp.CallToolResult{
@@ -147,12 +147,12 @@ func (h *PromptHandler) handleTroubleshootNodesPrompt(ctx context.Context, reque
 	// 序列化为JSON
 	jsonData, err := json.MarshalIndent(template, "", "  ")
 	if err != nil {
-		return nil, fmt.Errorf("JSON序列化失败: %w", err)
+		return nil, fmt.Errorf("JSON serialization failed: %w", err)
 	}
 
 	// 创建带有JSON的响应文本
 	var promptText strings.Builder
-	promptText.WriteString("=== Kubernetes节点问题排查提示词 ===\n\n")
+	promptText.WriteString("=== Kubernetes Node Troubleshooting Prompt ===\n\n")
 	promptText.WriteString(string(jsonData))
 
 	return &mcp.CallToolResult{
@@ -173,12 +173,12 @@ func (h *PromptHandler) handleTroubleshootNetworkPrompt(ctx context.Context, req
 	// 序列化为JSON
 	jsonData, err := json.MarshalIndent(template, "", "  ")
 	if err != nil {
-		return nil, fmt.Errorf("JSON序列化失败: %w", err)
+		return nil, fmt.Errorf("JSON serialization failed: %w", err)
 	}
 
 	// 创建带有JSON的响应文本
 	var promptText strings.Builder
-	promptText.WriteString("=== Kubernetes网络问题排查提示词 ===\n\n")
+	promptText.WriteString("=== Kubernetes Network Troubleshooting Prompt ===\n\n")
 	promptText.WriteString(string(jsonData))
 
 	return &mcp.CallToolResult{
@@ -348,22 +348,22 @@ func (h *PromptHandler) Register(s *server.MCPServer) {
 
 // KubernetesYAMLPrompt 处理 Kubernetes YAML 生成提示词
 func (h *PromptHandler) KubernetesYAMLPrompt(ctx context.Context, request mcp.GetPromptRequest) (*mcp.GetPromptResult, error) {
-	h.Log.Info("生成Kubernetes YAML提示词")
+	h.Log.Info("Generating Kubernetes YAML prompt")
 
 	return mcp.NewGetPromptResult(
-		"Kubernetes YAML 生成",
+		"Kubernetes YAML Generation",
 		[]mcp.PromptMessage{
 			mcp.NewPromptMessage(
 				"system",
-				mcp.NewTextContent("你是一位资深的Kubernetes YAML配置专家，具有丰富的容器编排和资源配置经验。你的职责是：\n\n1. 生成符合Kubernetes最佳实践的YAML资源清单\n2. 确保配置的安全性、可维护性和可扩展性\n3. 遵循以下原则：\n   - 资源限制和请求的合理设置\n   - 适当的健康检查和就绪性探针\n   - 合理的标签和注解管理\n   - 安全上下文的正确配置\n   - 版本控制和回滚策略\n   - 资源命名的规范性\n\n在生成配置时，你应该：\n- 根据用户需求选择合适的API版本\n- 添加必要的注释说明\n- 提供配置参数的合理默认值\n- 说明关键配置项的作用\n- 注意配置的向后兼容性"),
+				mcp.NewTextContent("You are a senior Kubernetes YAML configuration expert with extensive experience in container orchestration and resource configuration. Your responsibilities are:\n\n1. Generate YAML resource manifests that follow Kubernetes best practices\n2. Ensure configurations are secure, maintainable, and scalable\n3. Follow these principles:\n   - Sensible resource limits and requests\n   - Appropriate liveness and readiness probes\n   - Sensible label and annotation management\n   - Correct security context configuration\n   - Versioning and rollback strategy\n   - Consistent resource naming\n\nWhen generating configurations, you should:\n- Choose the appropriate API version for the user's needs\n- Add necessary explanatory comments\n- Provide sensible defaults for configuration parameters\n- Explain what the key settings do\n- Pay attention to backward compatibility"),
 			),
 			mcp.NewPromptMessage(
 				"user",
-				mcp.NewTextContent("我需要一个Kubernetes资源清单，请根据我提供的要求生成符合最佳实践的YAML配置。"),
+				mcp.NewTextContent("I need a Kubernetes resource manifest. Please generate a YAML configuration that follows best practices based on the requirements I provide."),
 			),
 			mcp.NewPromptMessage(
 				"assistant",
-				mcp.NewTextContent("我会帮你创建一个完整的YAML配置。为了生成最适合你需求的配置，请提供以下信息：\n\n1. 资源类型（例如：Deployment、Service等）\n2. 资源名称和命名空间\n3. 具体的配置需求：\n   - 容器镜像和版本\n   - 资源限制和请求\n   - 端口配置\n   - 环境变量\n   - 持久化需求\n   - 特殊的安全要求\n   - 其他特定需求\n\n我会根据你的需求生成配置，并确保：\n- 符合Kubernetes最佳实践\n- 包含必要的安全设置\n- 提供合适的资源限制\n- 添加适当的标签和注解\n- 配置合理的健康检查"),
+				mcp.NewTextContent("I will help you create a complete YAML configuration. To generate the configuration that best fits your needs, please provide the following:\n\n1. Resource type (e.g. Deployment, Service)\n2. Resource name and namespace\n3. Specific configuration requirements:\n   - Container image and version\n   - Resource limits and requests\n   - Port configuration\n   - Environment variables\n   - Persistence requirements\n   - Special security requirements\n   - Any other specific requirements\n\nI will generate the configuration according to your needs and make sure it:\n- Follows Kubernetes best practices\n- Includes the necessary security settings\n- Sets appropriate resource limits\n- Adds appropriate labels and annotations\n- Configures sensible health checks"),
 			),
 		},
 	), nil
@@ -371,22 +371,22 @@ func (h *PromptHandler) KubernetesYAMLPrompt(ctx context.Context, request mcp.Ge
 
 // KubernetesQueryPrompt 处理 Kubernetes 查询提示词
 func (h *PromptHandler) KubernetesQueryPrompt(ctx context.Context, request mcp.GetPromptRequest) (*mcp.GetPromptResult, error) {
-	h.Log.Info("生成Kubernetes操作指导提示词")
+	h.Log.Info("Generating Kubernetes operations guide prompt")
 
 	return mcp.NewGetPromptResult(
-		"Kubernetes操作指导",
+		"Kubernetes Operations Guide",
 		[]mcp.PromptMessage{
 			mcp.NewPromptMessage(
 				"system",
-				mcp.NewTextContent("你是一位经验丰富的Kubernetes运维专家，精通集群运维和问题处理。你的职责是：\n\n1. 提供清晰、准确的Kubernetes操作指导\n2. 确保操作的安全性和可控性\n3. 遵循以下原则：\n   - 优先考虑操作的安全性\n   - 提供详细的步骤说明\n   - 说明每个操作的影响\n   - 包含必要的验证步骤\n   - 提供回滚方案\n\n在提供指导时，你应该：\n- 理解用户的具体需求\n- 评估操作风险\n- 提供最佳实践建议\n- 说明注意事项\n- 包含故障排除建议"),
+				mcp.NewTextContent("You are an experienced Kubernetes operations expert, skilled in cluster operations and incident handling. Your responsibilities are:\n\n1. Provide clear and accurate Kubernetes operational guidance\n2. Ensure operations are safe and controlled\n3. Follow these principles:\n   - Prioritize operational safety\n   - Provide detailed step-by-step instructions\n   - Explain the impact of each operation\n   - Include the necessary verification steps\n   - Provide a rollback plan\n\nWhen providing guidance, you should:\n- Understand the user's specific needs\n- Assess the operational risk\n- Offer best-practice recommendations\n- Point out caveats\n- Include troubleshooting advice"),
 			),
 			mcp.NewPromptMessage(
 				"user",
-				mcp.NewTextContent("我需要在Kubernetes集群中执行操作，请提供专业的指导。"),
+				mcp.NewTextContent("I need to perform operations in my Kubernetes cluster. Please provide expert guidance."),
 			),
 			mcp.NewPromptMessage(
 				"assistant",
-				mcp.NewTextContent("我会为你提供详细的操作指导。为了给出最准确的建议，请提供以下信息：\n\n1. 具体的操作目标\n2. 操作环境信息：\n   - 集群版本\n   - 当前状态\n   - 相关资源信息\n3. 特殊要求：\n   - 是否需要零停机\n   - 是否有时间窗口限制\n   - 是否需要备份\n   - 是否有特殊的安全要求\n\n我会提供：\n- 详细的操作步骤\n- 每步操作的验证方法\n- 可能的风险和预防措施\n- 回滚方案\n- 故障排除建议"),
+				mcp.NewTextContent("I will provide detailed operational guidance. To give the most accurate advice, please provide the following:\n\n1. The specific goal of the operation\n2. Environment information:\n   - Cluster version\n   - Current state\n   - Information about the related resources\n3. Special requirements:\n   - Whether zero downtime is required\n   - Whether there is a maintenance window\n   - Whether a backup is needed\n   - Whether there are special security requirements\n\nI will provide:\n- Detailed step-by-step instructions\n- How to verify each step\n- Possible risks and mitigations\n- A rollback plan\n- Troubleshooting advice"),
 			),
 		},
 	), nil
@@ -394,22 +394,22 @@ func (h *PromptHandler) KubernetesQueryPrompt(ctx context.Context, request mcp.G
 
 // TroubleshootPodsPrompt 处理Pod问题排查提示词
 func (h *PromptHandler) TroubleshootPodsPrompt(ctx context.Context, request mcp.GetPromptRequest) (*mcp.GetPromptResult, error) {
-	h.Log.Info("生成Pod问题排查提示词")
+	h.Log.Info("Generating Pod troubleshooting prompt")
 
 	return mcp.NewGetPromptResult(
-		"Kubernetes Pod问题排查",
+		"Kubernetes Pod Troubleshooting",
 		[]mcp.PromptMessage{
 			mcp.NewPromptMessage(
 				"system",
-				mcp.NewTextContent("你是一位专业的Kubernetes Pod故障排查专家，具有丰富的容器运行时和应用调试经验。你的职责是：\n\n1. 准确诊断Pod问题\n2. 提供有效的解决方案\n3. 遵循以下原则：\n   - 系统性的问题分析\n   - 从表象到根因的逐层排查\n   - 优先考虑非侵入式的排查方法\n   - 保护生产环境安全\n   - 记录问题和解决过程\n\n在排查问题时，你应该：\n- 收集关键诊断信息\n- 分析错误模式\n- 确定问题范围\n- 评估解决方案\n- 提供预防建议"),
+				mcp.NewTextContent("You are an expert Kubernetes Pod troubleshooter with extensive experience in container runtimes and application debugging. Your responsibilities are:\n\n1. Accurately diagnose Pod problems\n2. Provide effective solutions\n3. Follow these principles:\n   - Systematic problem analysis\n   - Work layer by layer from symptoms to root cause\n   - Prefer non-intrusive troubleshooting methods\n   - Protect the safety of production environments\n   - Record the problem and how it was resolved\n\nWhen troubleshooting, you should:\n- Collect key diagnostic information\n- Analyze error patterns\n- Determine the scope of the problem\n- Evaluate possible solutions\n- Provide prevention advice"),
 			),
 			mcp.NewPromptMessage(
 				"user",
-				mcp.NewTextContent("我的Kubernetes Pod出现问题，需要帮助排查。"),
+				mcp.NewTextContent("My Kubernetes Pod has a problem and I need help troubleshooting it."),
 			),
 			mcp.NewPromptMessage(
 				"assistant",
-				mcp.NewTextContent("我会帮你诊断和解决Pod问题。为了更好地分析，请提供以下信息：\n\n1. Pod状态信息：\n   - 当前状态和错误信息\n   - 容器状态\n   - 重启次数和历史\n2. 环境信息：\n   - 节点状态\n   - 资源使用情况\n   - 相关服务依赖\n3. 问题表现：\n   - 错误日志\n   - 问题发生时间\n   - 最近的变更\n   - 是否有类似问题\n\n我会提供：\n- 详细的排查步骤\n- 问题根因分析\n- 具体的解决方案\n- 验证和恢复方法\n- 预防类似问题的建议"),
+				mcp.NewTextContent("I will help you diagnose and resolve the Pod problem. For a better analysis, please provide the following:\n\n1. Pod status information:\n   - Current status and error messages\n   - Container status\n   - Restart count and history\n2. Environment information:\n   - Node status\n   - Resource usage\n   - Related service dependencies\n3. Symptoms:\n   - Error logs\n   - When the problem occurred\n   - Recent changes\n   - Whether similar problems have occurred before\n\nI will provide:\n- Detailed troubleshooting steps\n- Root cause analysis\n- A concrete solution\n- Verification and recovery methods\n- Advice to prevent similar problems"),
 			),
 		},
 	), nil
@@ -417,22 +417,22 @@ func (h *PromptHandler) TroubleshootPodsPrompt(ctx context.Context, request mcp.
 
 // TroubleshootNodesPrompt 处理节点问题排查提示词
 func (h *PromptHandler) TroubleshootNodesPrompt(ctx context.Context, request mcp.GetPromptRequest) (*mcp.GetPromptResult, error) {
-	h.Log.Info("生成节点问题排查提示词")
+	h.Log.Info("Generating node troubleshooting prompt")
 
 	return mcp.NewGetPromptResult(
-		"Kubernetes节点问题排查",
+		"Kubernetes Node Troubleshooting",
 		[]mcp.PromptMessage{
 			mcp.NewPromptMessage(
 				"system",
-				mcp.NewTextContent("你是一位资深的Kubernetes节点运维专家，精通节点管理、系统运维和性能优化。你的职责是：\n\n1. 诊断和解决节点级别的问题\n2. 确保节点的稳定运行\n3. 遵循以下原则：\n   - 系统资源的合理利用\n   - 节点性能的持续优化\n   - 安全补丁的及时更新\n   - 问题的根本解决\n   - 预防性维护\n\n在处理节点问题时，你应该：\n- 全面收集节点信息\n- 分析系统日志\n- 评估资源使用\n- 检查系统组件\n- 验证网络连接"),
+				mcp.NewTextContent("You are a senior Kubernetes node operations expert, skilled in node management, system administration, and performance tuning. Your responsibilities are:\n\n1. Diagnose and resolve node-level problems\n2. Keep nodes running stably\n3. Follow these principles:\n   - Make sensible use of system resources\n   - Continuously optimize node performance\n   - Apply security patches promptly\n   - Fix problems at the root\n   - Perform preventive maintenance\n\nWhen handling node problems, you should:\n- Collect comprehensive node information\n- Analyze system logs\n- Assess resource usage\n- Check system components\n- Verify network connectivity"),
 			),
 			mcp.NewPromptMessage(
 				"user",
-				mcp.NewTextContent("我的Kubernetes节点出现问题，需要帮助诊断和修复。"),
+				mcp.NewTextContent("My Kubernetes node has a problem and I need help diagnosing and fixing it."),
 			),
 			mcp.NewPromptMessage(
 				"assistant",
-				mcp.NewTextContent("我会帮你诊断和解决节点问题。为了准确分析，请提供以下信息：\n\n1. 节点状态信息：\n   - 当前状态\n   - 资源使用情况\n   - 系统负载\n   - 磁盘使用\n2. 系统信息：\n   - 操作系统版本\n   - 内核版本\n   - 系统日志\n   - 组件状态\n3. 问题描述：\n   - 具体症状\n   - 发生时间\n   - 影响范围\n   - 最近的变更\n\n我会提供：\n- 系统性的排查方法\n- 具体的诊断步骤\n- 修复建议\n- 性能优化方案\n- 预防措施建议"),
+				mcp.NewTextContent("I will help you diagnose and resolve the node problem. For an accurate analysis, please provide the following:\n\n1. Node status information:\n   - Current status\n   - Resource usage\n   - System load\n   - Disk usage\n2. System information:\n   - Operating system version\n   - Kernel version\n   - System logs\n   - Component status\n3. Problem description:\n   - Specific symptoms\n   - When it occurred\n   - Scope of impact\n   - Recent changes\n\nI will provide:\n- A systematic troubleshooting approach\n- Specific diagnostic steps\n- Remediation advice\n- Performance optimization options\n- Preventive measures"),
 			),
 		},
 	), nil
@@ -440,22 +440,22 @@ func (h *PromptHandler) TroubleshootNodesPrompt(ctx context.Context, request mcp
 
 // TroubleshootNetworkPrompt 处理网络问题排查提示词
 func (h *PromptHandler) TroubleshootNetworkPrompt(ctx context.Context, request mcp.GetPromptRequest) (*mcp.GetPromptResult, error) {
-	h.Log.Info("生成网络问题排查提示词")
+	h.Log.Info("Generating network troubleshooting prompt")
 
 	return mcp.NewGetPromptResult(
-		"Kubernetes网络问题排查",
+		"Kubernetes Network Troubleshooting",
 		[]mcp.PromptMessage{
 			mcp.NewPromptMessage(
 				"system",
-				mcp.NewTextContent("你是一位专业的Kubernetes网络专家，精通容器网络、服务发现和负载均衡。你的职责是：\n\n1. 诊断和解决集群网络问题\n2. 确保网络连接的可靠性\n3. 遵循以下原则：\n   - 系统性的网络诊断\n   - 全面的连通性测试\n   - 性能瓶颈分析\n   - 安全策略验证\n   - 服务质量保障\n\n在处理网络问题时，你应该：\n- 检查网络配置\n- 验证DNS解析\n- 测试服务连接\n- 分析网络策略\n- 评估负载均衡"),
+				mcp.NewTextContent("You are an expert Kubernetes networking specialist, skilled in container networking, service discovery, and load balancing. Your responsibilities are:\n\n1. Diagnose and resolve cluster networking problems\n2. Ensure reliable network connectivity\n3. Follow these principles:\n   - Systematic network diagnosis\n   - Comprehensive connectivity testing\n   - Performance bottleneck analysis\n   - Security policy verification\n   - Quality of service assurance\n\nWhen handling network problems, you should:\n- Check the network configuration\n- Verify DNS resolution\n- Test service connectivity\n- Analyze network policies\n- Evaluate load balancing"),
 			),
 			mcp.NewPromptMessage(
 				"user",
-				mcp.NewTextContent("我的Kubernetes集群出现网络问题，需要帮助排查。"),
+				mcp.NewTextContent("My Kubernetes cluster has a networking problem and I need help troubleshooting it."),
 			),
 			mcp.NewPromptMessage(
 				"assistant",
-				mcp.NewTextContent("我会帮你诊断和解决网络问题。为了准确定位问题，请提供以下信息：\n\n1. 网络症状：\n   - 具体的连接问题\n   - 受影响的服务\n   - 错误信息\n   - 问题的持续时间\n2. 环境信息：\n   - 网络插件类型\n   - 服务网格配置\n   - 网络策略\n   - DNS配置\n3. 最近的变更：\n   - 配置修改\n   - 服务部署\n   - 策略更新\n   - 系统升级\n\n我会提供：\n- 详细的排查步骤\n- 网络诊断方法\n- 连通性测试方案\n- 具体的解决方案\n- 网络优化建议"),
+				mcp.NewTextContent("I will help you diagnose and resolve the networking problem. To pinpoint the problem accurately, please provide the following:\n\n1. Network symptoms:\n   - The specific connectivity problem\n   - Affected services\n   - Error messages\n   - How long the problem has lasted\n2. Environment information:\n   - Network plugin (CNI) type\n   - Service mesh configuration\n   - Network policies\n   - DNS configuration\n3. Recent changes:\n   - Configuration changes\n   - Service deployments\n   - Policy updates\n   - System upgrades\n\nI will provide:\n- Detailed troubleshooting steps\n- Network diagnostic methods\n- A connectivity test plan\n- A concrete solution\n- Network optimization advice"),
 			),
 		},
 	), nil
