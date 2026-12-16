@@ -155,18 +155,20 @@ spec:
       serviceAccountName: kubernetes-mcp-sa
       containers:
         - name: kubernetes-mcp-container
-          image: hsn0918/kubernetes-mcp:latest
-          imagePullPolicy: IfNotPresent  # 优先使用本地镜像，避免外网拉取失败
+          image: pfcurtis/kubernetes-mcp:latest
+          imagePullPolicy: Always
           command: ["/app/kubernetes-mcp"]
           args:
             - "server"
             - "transport"
-            - "streamable"
+            - "sse"
             - "--port=$(PORT)"
             - "--health-port=$(HEALTH_PORT)"
             - "--log-level=$(LOG_LEVEL)"
             - "--log-format=$(LOG_FORMAT)"
             - "--allow-origins=$(ALLOW_ORIGINS)"
+            - "--base-url='http://kubernetes-mcp-service.mcp-system:8080'"
+
           env:
             - name: PORT
               valueFrom:

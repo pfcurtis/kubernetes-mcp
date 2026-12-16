@@ -58,15 +58,15 @@ func (h *NamespaceHandlerImpl) Register(server *server.MCPServer) {
 
 	// 注册列出命名空间工具
 	server.AddTool(mcp.NewTool(LIST_NAMESPACES,
-		mcp.WithDescription("获取Kubernetes集群中所有命名空间的列表。提供命名空间的详细信息，包括状态、资源配额、限制范围等。适用于多租户管理、资源隔离、访问控制等场景。帮助了解集群的逻辑分区和资源分配情况。"),
+		mcp.WithDescription("Retrieve a list of all namespaces in a Kubernetes cluster. Provides detailed namespace information including status, resource quotas, and limit ranges. Useful for multi-tenant management, resource isolation, and access control. Helps understand the cluster's logical partitioning and resource allocation."),
 		mcp.WithString("fieldSelector",
-			mcp.Description("Kubernetes字段选择器，用于按命名空间属性进行过滤。例如：'status.phase=Active'表示只显示活动状态的命名空间。支持多个条件，使用逗号分隔。"),
+			mcp.Description("Kubernetes field selector for filtering namespaces by their attributes. Example: 'status.phase=Active' to show only active namespaces. Supports multiple conditions separated by commas."),
 		),
 		mcp.WithString("labelSelector",
-			mcp.Description("Kubernetes标签选择器，用于按命名空间标签进行过滤。例如：'environment=production'表示只显示生产环境的命名空间。支持多个标签，使用逗号分隔。"),
+			mcp.Description("Kubernetes label selector for filtering namespaces by their labels. Example: 'environment=production' to show only production namespaces. Supports multiple labels separated by commas."),
 		),
 		mcp.WithBoolean("showLabels",
-			mcp.Description("是否显示命名空间的所有标签。启用后将在输出中包含完整的标签列表，有助于命名空间分类和管理。默认为false。"),
+			mcp.Description("Whether to display all labels for each namespace. When enabled, the full label list is included in the output, which helps with namespace classification and management. Defaults to false."),
 			mcp.DefaultBool(false),
 		),
 	), h.ListNamespaces)

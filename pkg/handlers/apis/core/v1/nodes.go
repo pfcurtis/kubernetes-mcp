@@ -59,15 +59,15 @@ func (h *NodeHandlerImpl) Register(server *server.MCPServer) {
 
 	// 注册列出节点工具
 	server.AddTool(mcp.NewTool(LIST_NODES,
-		mcp.WithDescription("获取Kubernetes集群中所有节点的列表。提供节点的详细信息，包括状态、容量、可分配资源、标签、污点等。适用于集群管理、资源规划、节点维护等场景。支持节点健康状态监控和资源分配决策。"),
+		mcp.WithDescription("Retrieve a list of all nodes in a Kubernetes cluster. Provides detailed node information including status, capacity, allocatable resources, labels, and taints. Useful for cluster management, resource planning, and node maintenance. Supports node health monitoring and resource allocation decisions."),
 		mcp.WithString("fieldSelector",
-			mcp.Description("Kubernetes字段选择器，用于按节点属性进行过滤。例如：'spec.unschedulable=false'表示只显示可调度节点。支持多个条件，使用逗号分隔。"),
+			mcp.Description("Kubernetes field selector for filtering nodes by their attributes. Example: 'spec.unschedulable=false' to show only schedulable nodes. Supports multiple conditions separated by commas."),
 		),
 		mcp.WithString("labelSelector",
-			mcp.Description("Kubernetes标签选择器，用于按节点标签进行过滤。例如：'kubernetes.io/role=master'表示只显示主节点。支持多个标签，使用逗号分隔。"),
+			mcp.Description("Kubernetes label selector for filtering nodes by their labels. Example: 'kubernetes.io/role=master' to show only master nodes. Supports multiple labels separated by commas."),
 		),
 		mcp.WithBoolean("showLabels",
-			mcp.Description("是否显示节点的所有标签。启用后将在输出中包含完整的标签列表，有助于标签管理和节点分类。默认为false。"),
+			mcp.Description("Whether to display all labels for each node. When enabled, the full label list is included in the output, which helps with label management and node classification. Defaults to false."),
 			mcp.DefaultBool(false),
 		),
 	), h.ListNodes)

@@ -197,33 +197,33 @@ func (h *PromptHandler) Register(s *server.MCPServer) {
 
 	// Kubernetes YAML 生成提示词
 	s.AddPrompt(mcp.NewPrompt(KUBERNETES_YAML_PROMPT,
-		mcp.WithPromptDescription("生成标准的Kubernetes YAML资源清单。支持常见资源类型的配置生成，包括必要的元数据、规格定义和状态字段。可用于快速创建新资源或作为已有资源的模板。生成的YAML符合Kubernetes最佳实践规范。"),
+		mcp.WithPromptDescription("Generate a standard Kubernetes YAML resource manifest. Supports configuration generation for common resource types including required metadata, spec definitions, and status fields. Can be used to quickly create new resources or as a template for existing ones. Generated YAML conforms to Kubernetes best practices."),
 		mcp.WithArgument("resource_type",
-			mcp.ArgumentDescription("要生成的资源类型。支持所有标准Kubernetes资源，例如：\n- 工作负载：Deployment、StatefulSet、DaemonSet、Job、CronJob\n- 服务发现：Service、Ingress\n- 配置与存储：ConfigMap、Secret、PersistentVolumeClaim\n- 安全相关：ServiceAccount、Role、RoleBinding\n注意：区分大小写，必须使用正确的资源类型名称。"),
+			mcp.ArgumentDescription("The resource type to generate. Supports all standard Kubernetes resources, e.g.:\n- Workloads: Deployment, StatefulSet, DaemonSet, Job, CronJob\n- Service discovery: Service, Ingress\n- Configuration and storage: ConfigMap, Secret, PersistentVolumeClaim\n- Security: ServiceAccount, Role, RoleBinding\nNote: case-sensitive; must use the correct resource type name."),
 			mcp.RequiredArgument(),
 		),
 		mcp.WithArgument("name",
-			mcp.ArgumentDescription("资源的名称。要求：\n- 符合DNS子域名规范（小写字母、数字、中划线）\n- 最长63个字符\n- 在同一命名空间中唯一\n建议使用有意义的描述性名称，便于识别和管理。"),
+			mcp.ArgumentDescription("Name of the resource. Requirements:\n- Must conform to DNS subdomain naming rules (lowercase letters, digits, hyphens)\n- Maximum 63 characters\n- Must be unique within the same namespace\nRecommended to use a meaningful, descriptive name for easy identification and management."),
 			mcp.RequiredArgument(),
 		),
 		mcp.WithArgument("namespace",
-			mcp.ArgumentDescription("资源所属的命名空间。如果不指定，将使用'default'命名空间。建议：\n- 使用命名空间进行资源隔离\n- 遵循团队的命名空间命名规范\n- 注意某些资源（如Node、PV）是集群级别的，不需要命名空间"),
+			mcp.ArgumentDescription("Namespace the resource belongs to. If not specified, the 'default' namespace will be used. Recommendations:\n- Use namespaces for resource isolation\n- Follow your team's namespace naming conventions\n- Note that some resources (e.g. Node, PV) are cluster-scoped and do not require a namespace"),
 		),
 	), h.KubernetesYAMLPrompt)
 
 	// 同时将YAML提示词作为工具注册
 	s.AddTool(mcp.NewTool(KUBERNETES_YAML_PROMPT,
-		mcp.WithDescription("生成标准的Kubernetes YAML资源清单。支持常见资源类型的配置生成，包括必要的元数据、规格定义和状态字段。可用于快速创建新资源或作为已有资源的模板。生成的YAML符合Kubernetes最佳实践规范。"),
+		mcp.WithDescription("Generate a standard Kubernetes YAML resource manifest. Supports configuration generation for common resource types including required metadata, spec definitions, and status fields. Can be used to quickly create new resources or as a template for existing ones. Generated YAML conforms to Kubernetes best practices."),
 		mcp.WithString("resource_type",
-			mcp.Description("要生成的资源类型。支持所有标准Kubernetes资源，例如：\n- 工作负载：Deployment、StatefulSet、DaemonSet、Job、CronJob\n- 服务发现：Service、Ingress\n- 配置与存储：ConfigMap、Secret、PersistentVolumeClaim\n- 安全相关：ServiceAccount、Role、RoleBinding\n注意：区分大小写，必须使用正确的资源类型名称。"),
+			mcp.Description("The resource type to generate. Supports all standard Kubernetes resources, e.g.:\n- Workloads: Deployment, StatefulSet, DaemonSet, Job, CronJob\n- Service discovery: Service, Ingress\n- Configuration and storage: ConfigMap, Secret, PersistentVolumeClaim\n- Security: ServiceAccount, Role, RoleBinding\nNote: case-sensitive; must use the correct resource type name."),
 			mcp.Required(),
 		),
 		mcp.WithString("name",
-			mcp.Description("资源的名称。要求：\n- 符合DNS子域名规范（小写字母、数字、中划线）\n- 最长63个字符\n- 在同一命名空间中唯一\n建议使用有意义的描述性名称，便于识别和管理。"),
+			mcp.Description("Name of the resource. Requirements:\n- Must conform to DNS subdomain naming rules (lowercase letters, digits, hyphens)\n- Maximum 63 characters\n- Must be unique within the same namespace\nIt is recommended to use a meaningful, descriptive name for easy identification and management."),
 			mcp.Required(),
 		),
 		mcp.WithString("namespace",
-			mcp.Description("资源所属的命名空间。如果不指定，将使用'default'命名空间。建议：\n- 使用命名空间进行资源隔离\n- 遵循团队的命名空间命名规范\n- 注意某些资源（如Node、PV）是集群级别的，不需要命名空间"),
+			mcp.Description("Namespace the resource belongs to. If not specified, the 'default' namespace will be used. Recommendations:\n- Use namespaces for resource isolation\n- Follow your team's namespace naming conventions\n- Note that some resources (e.g. Node, PV) are cluster-scoped and do not require a namespace"),
 		),
 	), func(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 		return h.handleKubernetesYAMLPrompt(ctx, request)
@@ -231,25 +231,25 @@ func (h *PromptHandler) Register(s *server.MCPServer) {
 
 	// Kubernetes查询提示词
 	s.AddPrompt(mcp.NewPrompt(KUBERNETES_QUERY_PROMPT,
-		mcp.WithPromptDescription("提供详细的Kubernetes操作指导。基于任务描述和上下文信息，生成具体的操作步骤、命令示例和最佳实践建议。包括问题诊断、资源管理、配置优化等各个方面的指导。"),
+		mcp.WithPromptDescription("Provide detailed Kubernetes operational guidance. Based on task descriptions and context, generates specific steps, command examples, and best practice recommendations. Covers guidance on issue diagnosis, resource management, configuration optimization, and more."),
 		mcp.WithArgument("task",
-			mcp.ArgumentDescription("需要执行的具体任务描述。建议包含：\n- 具体目标（如：扩展部署副本数、更新容器镜像）\n- 相关资源（如：具体的Deployment名称、Service名称）\n- 特殊要求（如：零停机时间、资源限制）\n- 操作环境（如：生产环境、测试环境）\n越详细的描述将获得越精准的指导。"),
+			mcp.ArgumentDescription("Description of the specific task to perform. Recommended to include:\n- Specific goal (e.g. scale deployment replicas, update container image)\n- Related resources (e.g. specific Deployment name, Service name)\n- Special requirements (e.g. zero downtime, resource limits)\n- Operational environment (e.g. production, test)\nMore detailed descriptions yield more precise guidance."),
 			mcp.RequiredArgument(),
 		),
 		mcp.WithArgument("context",
-			mcp.ArgumentDescription("补充的上下文信息，可以包括：\n- 集群版本和特性\n- 现有配置和限制\n- 相关的依赖服务\n- 历史操作记录\n- 团队规范和要求\n这些信息有助于生成更符合实际情况的操作指导。"),
+			mcp.ArgumentDescription("Supplementary context information, which may include:\n- Cluster version and features\n- Existing configuration and constraints\n- Related dependent services\n- History of past operations\n- Team standards and requirements\nThis information helps generate guidance that better fits the actual situation."),
 		),
 	), h.KubernetesQueryPrompt)
 
 	// 同时将查询提示词作为工具注册
 	s.AddTool(mcp.NewTool(KUBERNETES_QUERY_PROMPT,
-		mcp.WithDescription("提供详细的Kubernetes操作指导。基于任务描述和上下文信息，生成具体的操作步骤、命令示例和最佳实践建议。包括问题诊断、资源管理、配置优化等各个方面的指导。"),
+		mcp.WithDescription("Provide detailed Kubernetes operational guidance. Based on task descriptions and context, generates specific steps, command examples, and best practice recommendations. Covers guidance on issue diagnosis, resource management, configuration optimization, and more."),
 		mcp.WithString("task",
-			mcp.Description("需要执行的具体任务描述。建议包含：\n- 具体目标（如：扩展部署副本数、更新容器镜像）\n- 相关资源（如：具体的Deployment名称、Service名称）\n- 特殊要求（如：零停机时间、资源限制）\n- 操作环境（如：生产环境、测试环境）\n越详细的描述将获得越精准的指导。"),
+			mcp.Description("Description of the specific task to perform. Recommended to include:\n- Specific goal (e.g. scale deployment replicas, update container image)\n- Related resources (e.g. specific Deployment name, Service name)\n- Special requirements (e.g. zero downtime, resource limits)\n- Operational environment (e.g. production, test)\nMore detailed descriptions yield more precise guidance."),
 			mcp.Required(),
 		),
 		mcp.WithString("context",
-			mcp.Description("补充的上下文信息，可以包括：\n- 集群版本和特性\n- 现有配置和限制\n- 相关的依赖服务\n- 历史操作记录\n- 团队规范和要求\n这些信息有助于生成更符合实际情况的操作指导。"),
+			mcp.Description("Supplementary context information, which may include:\n- Cluster version and features\n- Existing configuration and constraints\n- Related dependent services\n- History of past operations\n- Team standards and requirements\nThis information helps generate guidance that better fits the actual situation."),
 		),
 	), func(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 		return h.handleKubernetesQueryPrompt(ctx, request)
@@ -257,31 +257,31 @@ func (h *PromptHandler) Register(s *server.MCPServer) {
 
 	// Pod问题排查提示词
 	s.AddPrompt(mcp.NewPrompt(TROUBLESHOOT_PODS_PROMPT,
-		mcp.WithPromptDescription("针对Kubernetes Pod问题的系统化排查指南。基于Pod状态和日志信息，提供详细的问题分析和解决方案。包括常见问题的诊断流程、排查命令和修复建议。支持处理容器启动、运行、健康检查等各个阶段的问题。"),
+		mcp.WithPromptDescription("A systematic troubleshooting guide for Kubernetes Pod issues. Based on Pod status and log information, provides detailed problem analysis and solutions. Includes diagnostic workflows, troubleshooting commands, and fix recommendations for common issues. Supports handling problems at every stage including container startup, runtime, and health checks."),
 		mcp.WithArgument("pod_status",
-			mcp.ArgumentDescription("Pod的当前状态。常见状态包括：\n- CrashLoopBackOff：容器反复崩溃\n- ImagePullBackOff：镜像拉取失败\n- Pending：等待调度或资源\n- Error：容器异常退出\n- ContainerCreating：容器创建中\n- RunContainerError：容器启动失败\n准确的状态信息对诊断问题至关重要。"),
+			mcp.ArgumentDescription("Current status of the Pod. Common statuses include:\n- CrashLoopBackOff: container is repeatedly crashing\n- ImagePullBackOff: image pull failed\n- Pending: waiting for scheduling or resources\n- Error: container exited abnormally\n- ContainerCreating: container is being created\n- RunContainerError: container failed to start\nAccurate status information is critical for diagnosing the problem."),
 			mcp.RequiredArgument(),
 		),
 		mcp.WithArgument("pod_logs",
-			mcp.ArgumentDescription("Pod的日志内容。建议包含：\n- 容器的标准输出和错误输出\n- 最近的错误信息\n- 关键的应用日志\n- 系统级别的警告或错误\n- 初始化容器的日志（如果有）\n详细的日志有助于准确定位问题原因。"),
+			mcp.ArgumentDescription("Log content from the Pod. Recommended to include:\n- Standard output and error output from containers\n- Recent error messages\n- Key application logs\n- System-level warnings or errors\n- Init container logs (if any)\nDetailed logs help accurately identify the root cause."),
 		),
 		mcp.WithArgument("namespace",
-			mcp.ArgumentDescription("Pod所在的命名空间。这将帮助：\n- 确定资源访问权限\n- 检查命名空间级别的配置\n- 排查网络策略问题\n- 分析资源配额影响"),
+			mcp.ArgumentDescription("Namespace where the Pod resides. This will help:\n- Determine resource access permissions\n- Check namespace-level configurations\n- Troubleshoot network policy issues\n- Analyze resource quota impact"),
 		),
 	), h.TroubleshootPodsPrompt)
 
 	// 同时将Pod问题排查提示词作为工具注册
 	s.AddTool(mcp.NewTool(TROUBLESHOOT_PODS_PROMPT,
-		mcp.WithDescription("针对Kubernetes Pod问题的系统化排查指南。基于Pod状态和日志信息，提供详细的问题分析和解决方案。包括常见问题的诊断流程、排查命令和修复建议。支持处理容器启动、运行、健康检查等各个阶段的问题。"),
+		mcp.WithDescription("A systematic troubleshooting guide for Kubernetes Pod issues. Based on Pod status and log information, provides detailed problem analysis and solutions. Includes diagnostic workflows, troubleshooting commands, and fix recommendations for common issues. Supports handling problems at every stage including container startup, runtime, and health checks."),
 		mcp.WithString("pod_status",
-			mcp.Description("Pod的当前状态。常见状态包括：\n- CrashLoopBackOff：容器反复崩溃\n- ImagePullBackOff：镜像拉取失败\n- Pending：等待调度或资源\n- Error：容器异常退出\n- ContainerCreating：容器创建中\n- RunContainerError：容器启动失败\n准确的状态信息对诊断问题至关重要。"),
+			mcp.Description("Current status of the Pod. Common statuses include:\n- CrashLoopBackOff: container is repeatedly crashing\n- ImagePullBackOff: image pull failed\n- Pending: waiting for scheduling or resources\n- Error: container exited abnormally\n- ContainerCreating: container is being created\n- RunContainerError: container failed to start\nAccurate status information is critical for diagnosing the problem."),
 			mcp.Required(),
 		),
 		mcp.WithString("pod_logs",
-			mcp.Description("Pod的日志内容。建议包含：\n- 容器的标准输出和错误输出\n- 最近的错误信息\n- 关键的应用日志\n- 系统级别的警告或错误\n- 初始化容器的日志（如果有）\n详细的日志有助于准确定位问题原因。"),
+			mcp.Description("Log content from the Pod. Recommended to include:\n- Standard output and error output from containers\n- Recent error messages\n- Key application logs\n- System-level warnings or errors\n- Init container logs (if any)\nDetailed logs help accurately identify the root cause."),
 		),
 		mcp.WithString("namespace",
-			mcp.Description("Pod所在的命名空间。这将帮助：\n- 确定资源访问权限\n- 检查命名空间级别的配置\n- 排查网络策略问题\n- 分析资源配额影响"),
+			mcp.Description("Namespace where the Pod resides. This will help:\n- Determine resource access permissions\n- Check namespace-level configurations\n- Troubleshoot network policy issues\n- Analyze resource quota impact"),
 		),
 	), func(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 		return h.handleTroubleshootPodsPrompt(ctx, request)
@@ -289,25 +289,25 @@ func (h *PromptHandler) Register(s *server.MCPServer) {
 
 	// 节点问题排查提示词
 	s.AddPrompt(mcp.NewPrompt(TROUBLESHOOT_NODES_PROMPT,
-		mcp.WithPromptDescription("提供全面的Kubernetes节点问题排查指南。基于节点状态和条件信息，分析节点层面的问题，包括资源压力、系统故障、网络异常等。提供系统化的诊断步骤和解决方案。"),
+		mcp.WithPromptDescription("A comprehensive troubleshooting guide for Kubernetes node issues. Based on node status and condition information, analyzes node-level problems including resource pressure, system failures, and network anomalies. Provides systematic diagnostic steps and solutions."),
 		mcp.WithArgument("node_status",
-			mcp.ArgumentDescription("节点的当前状态。典型状态包括：\n- Ready：节点正常运行\n- NotReady：节点异常\n- MemoryPressure：内存压力\n- DiskPressure：磁盘压力\n- NetworkUnavailable：网络异常\n- PIDPressure：进程数量压力\n状态信息反映了节点的健康状况和可用性。"),
+			mcp.ArgumentDescription("Current status of the node. Typical statuses include:\n- Ready: node is operating normally\n- NotReady: node is unhealthy\n- MemoryPressure: memory pressure\n- DiskPressure: disk pressure\n- NetworkUnavailable: network anomaly\n- PIDPressure: process count pressure\nStatus information reflects the node's health and availability."),
 			mcp.RequiredArgument(),
 		),
 		mcp.WithArgument("node_conditions",
-			mcp.ArgumentDescription("节点的详细状况信息。建议包含：\n- 各个条件的状态（True/False/Unknown）\n- 最后一次转换时间\n- 状态持续时间\n- 具体的错误信息或警告\n- 系统资源使用情况\n这些信息有助于深入分析节点问题。"),
+			mcp.ArgumentDescription("Detailed condition information for the node. Recommended to include:\n- Status of each condition (True/False/Unknown)\n- Last transition time\n- Duration of the current state\n- Specific error messages or warnings\n- System resource usage\nThis information helps with in-depth analysis of node issues."),
 		),
 	), h.TroubleshootNodesPrompt)
 
 	// 同时将节点问题排查提示词作为工具注册
 	s.AddTool(mcp.NewTool(TROUBLESHOOT_NODES_PROMPT,
-		mcp.WithDescription("提供全面的Kubernetes节点问题排查指南。基于节点状态和条件信息，分析节点层面的问题，包括资源压力、系统故障、网络异常等。提供系统化的诊断步骤和解决方案。"),
+		mcp.WithDescription("A comprehensive troubleshooting guide for Kubernetes node issues. Based on node status and condition information, analyzes node-level problems including resource pressure, system failures, and network anomalies. Provides systematic diagnostic steps and solutions."),
 		mcp.WithString("node_status",
-			mcp.Description("节点的当前状态。典型状态包括：\n- Ready：节点正常运行\n- NotReady：节点异常\n- MemoryPressure：内存压力\n- DiskPressure：磁盘压力\n- NetworkUnavailable：网络异常\n- PIDPressure：进程数量压力\n状态信息反映了节点的健康状况和可用性。"),
+			mcp.Description("Current status of the node. Typical statuses include:\n- Ready: node is operating normally\n- NotReady: node is unhealthy\n- MemoryPressure: memory pressure\n- DiskPressure: disk pressure\n- NetworkUnavailable: network anomaly\n- PIDPressure: process count pressure\nStatus information reflects the node's health and availability."),
 			mcp.Required(),
 		),
 		mcp.WithString("node_conditions",
-			mcp.Description("节点的详细状况信息。建议包含：\n- 各个条件的状态（True/False/Unknown）\n- 最后一次转换时间\n- 状态持续时间\n- 具体的错误信息或警告\n- 系统资源使用情况\n这些信息有助于深入分析节点问题。"),
+			mcp.Description("Detailed condition information for the node. Recommended to include:\n- Status of each condition (True/False/Unknown)\n- Last transition time\n- Duration of the current state\n- Specific error messages or warnings\n- System resource usage\nThis information helps with in-depth analysis of node issues."),
 		),
 	), func(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 		return h.handleTroubleshootNodesPrompt(ctx, request)
@@ -315,31 +315,31 @@ func (h *PromptHandler) Register(s *server.MCPServer) {
 
 	// 网络问题排查提示词
 	s.AddPrompt(mcp.NewPrompt(TROUBLESHOOT_NET_PROMPT,
-		mcp.WithPromptDescription("专门针对Kubernetes集群网络问题的排查指南。涵盖服务发现、DNS解析、网络策略、负载均衡等各个网络组件的问题诊断。提供系统化的网络故障排除流程和解决方案。"),
+		mcp.WithPromptDescription("A dedicated troubleshooting guide for Kubernetes cluster network issues. Covers issue diagnosis for all network components including service discovery, DNS resolution, network policies, and load balancing. Provides a systematic network fault-isolation process and solutions."),
 		mcp.WithArgument("problem_type",
-			mcp.ArgumentDescription("网络问题的具体类型。常见问题包括：\n- 服务不可达：Service访问失败\n- DNS解析失败：无法解析服务名称\n- Ingress异常：外部访问问题\n- 网络策略问题：Pod间通信受阻\n- 跨节点通信故障：节点间网络异常\n- 负载均衡问题：流量分发异常\n准确的问题类型有助于快速定位故障。"),
+			mcp.ArgumentDescription("Specific type of network problem. Common issues include:\n- Service unreachable: Service access failure\n- DNS resolution failure: unable to resolve service name\n- Ingress anomaly: external access issues\n- Network policy issue: inter-Pod communication blocked\n- Cross-node communication failure: network anomaly between nodes\n- Load balancing issue: abnormal traffic distribution\nAccurate problem type helps quickly locate the fault."),
 			mcp.RequiredArgument(),
 		),
 		mcp.WithArgument("service_name",
-			mcp.ArgumentDescription("相关服务的名称。建议提供：\n- 完整的服务名称\n- 服务类型（ClusterIP/NodePort/LoadBalancer）\n- 端口信息\n- 选择器标签\n这些信息有助于理解服务配置和网络拓扑。"),
+			mcp.ArgumentDescription("Name of the relevant service. Recommended to provide:\n- Full service name\n- Service type (ClusterIP/NodePort/LoadBalancer)\n- Port information\n- Selector labels\nThis information helps understand the service configuration and network topology."),
 		),
 		mcp.WithArgument("namespace",
-			mcp.ArgumentDescription("服务所在的命名空间。这将帮助：\n- 确定网络策略范围\n- 检查DNS解析配置\n- 分析跨命名空间通信\n- 排查服务发现问题"),
+			mcp.ArgumentDescription("Namespace where the service resides. This will help:\n- Determine the scope of network policies\n- Check DNS resolution configuration\n- Analyze cross-namespace communication\n- Troubleshoot service discovery issues"),
 		),
 	), h.TroubleshootNetworkPrompt)
 
 	// 同时将网络问题排查提示词作为工具注册
 	s.AddTool(mcp.NewTool(TROUBLESHOOT_NET_PROMPT,
-		mcp.WithDescription("专门针对Kubernetes集群网络问题的排查指南。涵盖服务发现、DNS解析、网络策略、负载均衡等各个网络组件的问题诊断。提供系统化的网络故障排除流程和解决方案。"),
+		mcp.WithDescription("A dedicated troubleshooting guide for Kubernetes cluster network issues. Covers issue diagnosis for all network components including service discovery, DNS resolution, network policies, and load balancing. Provides a systematic network fault-isolation process and solutions."),
 		mcp.WithString("problem_type",
-			mcp.Description("网络问题的具体类型。常见问题包括：\n- 服务不可达：Service访问失败\n- DNS解析失败：无法解析服务名称\n- Ingress异常：外部访问问题\n- 网络策略问题：Pod间通信受阻\n- 跨节点通信故障：节点间网络异常\n- 负载均衡问题：流量分发异常\n准确的问题类型有助于快速定位故障。"),
+			mcp.Description("Specific type of network problem. Common issues include:\n- Service unreachable: Service access failure\n- DNS resolution failure: unable to resolve service name\n- Ingress anomaly: external access issues\n- Network policy issue: inter-Pod communication blocked\n- Cross-node communication failure: network anomaly between nodes\n- Load balancing issue: abnormal traffic distribution\nAccurate problem type helps quickly locate the fault."),
 			mcp.Required(),
 		),
 		mcp.WithString("service_name",
-			mcp.Description("相关服务的名称。建议提供：\n- 完整的服务名称\n- 服务类型（ClusterIP/NodePort/LoadBalancer）\n- 端口信息\n- 选择器标签\n这些信息有助于理解服务配置和网络拓扑。"),
+			mcp.Description("Name of the related service. Recommended to provide:\n- Full service name\n- Service type (ClusterIP/NodePort/LoadBalancer)\n- Port information\n- Selector labels\nThis information helps understand the service configuration and network topology."),
 		),
 		mcp.WithString("namespace",
-			mcp.Description("服务所在的命名空间。这将帮助：\n- 确定网络策略范围\n- 检查DNS解析配置\n- 分析跨命名空间通信\n- 排查服务发现问题"),
+			mcp.Description("Namespace where the service resides. This will help:\n- Determine the network policy scope\n- Check DNS resolution configuration\n- Analyze cross-namespace communication\n- Troubleshoot service discovery issues"),
 		),
 	), func(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 		return h.handleTroubleshootNetworkPrompt(ctx, request)
